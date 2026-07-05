@@ -1,0 +1,540 @@
+.page {
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(37, 99, 235, 0.2), transparent 26%),
+    radial-gradient(circle at 92% 92%, rgba(8, 145, 178, 0.18), transparent 25%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+}
+
+.centerWrap {
+  min-height: calc(100vh - 48px);
+  display: grid;
+  place-items: center;
+}
+
+.landingCard,
+.formCard,
+.successCard {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 26px 70px rgba(30, 64, 175, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.landingCard {
+  width: min(680px, 100%);
+  padding: 42px;
+}
+
+.landingCard h1 {
+  margin: 20px 0 12px;
+  color: #0f172a;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.heroText {
+  margin: 0 0 28px;
+  color: #526077;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: linear-gradient(135deg, #dbeafe, #cffafe);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.formShell {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.progressCard {
+  padding: 18px 22px;
+  border: 1px solid #dbe5f2;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  color: #172033;
+  font-weight: 700;
+}
+
+.progressTrack {
+  height: 11px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dbe5f2;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  transition: width 250ms ease;
+}
+
+.progressCard p {
+  margin: 10px 0 0;
+  color: #66758c;
+  font-size: 0.9rem;
+}
+
+.formCard {
+  padding: 34px;
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.formHeader h1 {
+  margin: 6px 0 0;
+  color: #0f172a;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #2563eb;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headerActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.headerActions p {
+  margin: 0;
+  color: #66758c;
+  font-size: 0.9rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label,
+.gradeField > span {
+  color: #172033;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid #c8d3e1;
+  border-radius: 15px;
+  outline: none;
+  background: #fff;
+  color: #172033;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input {
+  min-height: 52px;
+  padding: 0 15px;
+}
+
+.textarea {
+  min-height: 130px;
+  padding: 14px 15px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #94a3b8;
+}
+
+.invalid {
+  border-color: #ef4444;
+  background: #fffafa;
+}
+
+.errorText {
+  margin: 0;
+  color: #c81e1e;
+  font-size: 0.86rem;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sectionBox {
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #d8e5f7;
+  border-radius: 20px;
+  background: #f8fbff;
+}
+
+.sectionBox legend {
+  padding: 0 8px;
+  color: #172033;
+  font-size: 1.06rem;
+  font-weight: 800;
+}
+
+.sectionHint {
+  margin: 0 0 17px;
+  color: #66758c;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.optional {
+  color: #718096;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.subjectList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subjectRow {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(330px, 1.25fr);
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e1e9f4;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.gradeField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gradeGroup {
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.gradeButton {
+  min-width: 0;
+  border: 1px solid #c8d3e1;
+  border-radius: 12px;
+  background: #fff;
+  color: #344054;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.gradeButton:hover {
+  border-color: #60a5fa;
+  transform: translateY(-1px);
+}
+
+.gradeSelected {
+  border-color: #2563eb;
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+}
+
+.checkboxGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.checkCard {
+  min-height: 52px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #cbd7e6;
+  border-radius: 14px;
+  background: #fff;
+  color: #344054;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.checkCard input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+}
+
+.checkSelected {
+  border-color: #60a5fa;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.submitError {
+  padding: 14px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  background: #fff1f2;
+  color: #b42318;
+  font-weight: 600;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 50px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  color: #fff;
+  box-shadow: 0 13px 28px rgba(37, 99, 235, 0.22);
+}
+
+.secondaryButton {
+  background: #e8eef6;
+  color: #26364d;
+}
+
+.primaryButton:hover,
+.secondaryButton:hover {
+  transform: translateY(-1px);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+.successCard {
+  width: min(820px, 100%);
+  padding: 40px;
+  text-align: center;
+}
+
+.successIcon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.successCard h1 {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.successCard > p {
+  margin: 0;
+  color: #66758c;
+}
+
+.summaryGrid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.summaryItem {
+  padding: 15px 17px;
+  border: 1px solid #e1e8f2;
+  border-radius: 16px;
+  background: #f8fbff;
+  overflow-wrap: anywhere;
+}
+
+.summaryWide {
+  grid-column: 1 / -1;
+}
+
+.summaryLabel {
+  display: block;
+  margin-bottom: 7px;
+  color: #718096;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.summarySubjects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summarySubject {
+  padding: 11px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e1e8f2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.summarySubject span {
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 900;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 12px;
+  }
+
+  .centerWrap {
+    min-height: calc(100vh - 24px);
+  }
+
+  .landingCard,
+  .formCard,
+  .successCard {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .formHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .headerActions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .twoColumns,
+  .subjectRow,
+  .summaryGrid,
+  .summarySubjects {
+    grid-template-columns: 1fr;
+  }
+
+  .subjectRow {
+    padding: 13px;
+  }
+
+  .checkboxGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actionRow {
+    flex-direction: column-reverse;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .landingCard,
+  .formCard,
+  .successCard {
+    padding: 18px;
+  }
+
+  .sectionBox {
+    padding: 15px;
+  }
+
+  .gradeGroup {
+    gap: 5px;
+  }
+
+  .gradeButton {
+    min-height: 45px;
+  }
+
+  .checkboxGrid {
+    grid-template-columns: 1fr;
+  }
+}
