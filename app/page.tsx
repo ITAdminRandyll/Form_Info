@@ -179,7 +179,7 @@ const translations = {
   },
 };
 
-const makeInitialForm = (language: Language = 'si'): FormData => ({
+const makeInitialForm = (language: Language = 'en'): FormData => ({
   language,
   fullName: '',
   alResults: Array.from({ length: 3 }, () => ({ subject: '', grade: '' })),
@@ -530,52 +530,6 @@ export default function InformationFormPage() {
               <FieldError message={errors.fullName} />
             </div>
 
-            <fieldset className={styles.sectionBox}>
-              <legend>{t.alResults}</legend>
-              <p className={styles.sectionHint}>{t.alResultsHint}</p>
-              <div className={styles.subjectList}>
-                {formData.alResults.map((result, index) => (
-                  <div className={styles.subjectRow} key={index}>
-                    <div className={styles.field}>
-                      <label htmlFor={`subject-${index}`}>
-                        {t.subject} {index + 1}
-                      </label>
-                      <input
-                        id={`subject-${index}`}
-                        className={`${styles.input} ${errors.alResults ? styles.invalid : ''}`}
-                        value={result.subject}
-                        onChange={(event) =>
-                          updateSubject(index, 'subject', event.target.value)
-                        }
-                        placeholder={`${t.subjectPlaceholder} ${index + 1}`}
-                        aria-invalid={Boolean(errors.alResults)}
-                      />
-                    </div>
-                    <div className={styles.gradeField}>
-                      <span>{t.grade}</span>
-                      <div className={styles.gradeGroup}>
-                        {grades.map((grade) => (
-                          <button
-                            key={grade}
-                            type="button"
-                            className={`${styles.gradeButton} ${
-                              result.grade === grade ? styles.gradeSelected : ''
-                            }`}
-                            onClick={() => updateSubject(index, 'grade', grade)}
-                            aria-pressed={result.grade === grade}
-                            aria-label={`${t.subject} ${index + 1}, ${t.grade} ${grade}`}
-                          >
-                            {grade}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <FieldError message={errors.alResults} />
-            </fieldset>
-
             <div className={styles.twoColumns}>
               <div className={styles.field}>
                 <label htmlFor="alYear">{t.alYear}</label>
@@ -646,6 +600,52 @@ export default function InformationFormPage() {
                 <FieldError message={errors.nicNumber} />
               </div>
             </div>
+
+            <fieldset className={styles.sectionBox}>
+              <legend>{t.alResults}</legend>
+              <p className={styles.sectionHint}>{t.alResultsHint}</p>
+              <div className={styles.subjectList}>
+                {formData.alResults.map((result, index) => (
+                  <div className={styles.subjectRow} key={index}>
+                    <div className={styles.field}>
+                      <label htmlFor={`subject-${index}`}>
+                        {t.subject} {index + 1}
+                      </label>
+                      <input
+                        id={`subject-${index}`}
+                        className={`${styles.input} ${errors.alResults ? styles.invalid : ''}`}
+                        value={result.subject}
+                        onChange={(event) =>
+                          updateSubject(index, 'subject', event.target.value)
+                        }
+                        placeholder={`${t.subjectPlaceholder} ${index + 1}`}
+                        aria-invalid={Boolean(errors.alResults)}
+                      />
+                    </div>
+                    <div className={styles.gradeField}>
+                      <span>{t.grade}</span>
+                      <div className={styles.gradeGroup}>
+                        {grades.map((grade) => (
+                          <button
+                            key={grade}
+                            type="button"
+                            className={`${styles.gradeButton} ${
+                              result.grade === grade ? styles.gradeSelected : ''
+                            }`}
+                            onClick={() => updateSubject(index, 'grade', grade)}
+                            aria-pressed={result.grade === grade}
+                            aria-label={`${t.subject} ${index + 1}, ${t.grade} ${grade}`}
+                          >
+                            {grade}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <FieldError message={errors.alResults} />
+            </fieldset>
 
             <fieldset className={styles.sectionBox}>
               <legend>
